@@ -11,7 +11,7 @@ def build_cartoon_rigging_prompt(
     scene_text, duration, timeline="", speech_windows=None, chunk_idx=0
 ):
   duration_ms = int(duration * 1000)
-  min_shots = max(8, int(round(duration / 3.0)))
+  min_shots = max(12, int(round(duration / 2.2)))
   speech_windows = speech_windows or []
 
   return f"""
@@ -34,7 +34,7 @@ CRITICAL CINEMATIC DIRECTION & STUDIO RULES:
    - Apply parallax depth across all layers: shift `bg-layer` at `0.3x` speed, `mid-layer` at `1.0x` speed, and `fg-layer` (passing pillars, trees, wires, window frames, smoke, sparks) at `1.6x` speed so the viewer feels forward movement and travel.
    - Add impact camera shake (`Math.sin(t_ms * 0.12) * 7`) during explosions, battle clashes, slams, or dramatic reveals.
 
-2. ULTRA-FAST MULTI-SHOT PACING & FILM GRAMMAR (EVERY ~3 SECONDS):
+2. ULTRA-FAST MULTI-SHOT PACING & FILM GRAMMAR (EVERY ~2 SECONDS):
    - Divide this {duration}s clip into AT LEAST {min_shots} DISTINCT visual shots inside a single `<svg viewBox="0 0 {WIDTH} {HEIGHT}" style="width:100vw; height:100vh; display:block;">`:
      * `<g id="shot-1">...</g>`, `<g id="shot-2">...</g>`, up to `<g id="shot-{min_shots}">...</g>`
    - **MANDATORY OPENING HOOK (`shot-1`, 0ms to 2500ms):** Start mid-action with high visual tension—a sudden dramatic push-in or tracking shot into an intense face, cannon fire, glowing tactical map invasion, or mysterious artifact. Never start with a slow empty landscape.
